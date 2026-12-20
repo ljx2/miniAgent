@@ -1,0 +1,37 @@
+# ===== 关键设置 =====
+api_key: "YOUR_API_KEY_HERE"  # 【必须】填写MiniMax API Key
+api_base: "https://api.minimax.cn"  # 国内用户使用此地址
+# api_base: "https://api.minimax.io"  # 国际用户使用此地址
+model: "MiniMax-M3"
+provider: "anthropic"  # LLM 提供商："anthropic" 或 "openai"
+
+
+
+
+# ===== 重试配置 =====
+retry:
+  enabled: true           # 启用重试机制
+  max_retries: 3          # 最大重试次数
+  initial_delay: 1.0      # 初始延迟时间（秒）
+  max_delay: 60.0         # 最大延迟时间（秒）
+  exponential_base: 2.0   # 指数退避基数
+
+# ===== Agent 配置 =====
+max_steps: 100  # 最大执行步骤数
+workspace_dir: "./workspace"  # 工作目录
+system_prompt_path: "system_prompt.md"  # 系统提示词文件
+
+# ===== 工具配置 =====
+tools:
+  # 基础工具开关
+  enable_file_tools: true  # 文件读写编辑工具
+  enable_bash: true        # Bash 命令执行工具
+  enable_note: true        # 会话记录工具
+
+  # Claude 技能
+  enable_skills: true      # 启用技能
+  skills_dir: "./skills"   # 技能目录路径
+
+  # MCP 工具
+  enable_mcp: true         # 启用 MCP 工具
+  mcp_config_path: "mcp.json"  # MCP 配置文件
